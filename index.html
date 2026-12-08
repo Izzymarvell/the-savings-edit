@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef1e9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Savings Edit">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>The Savings Edit</title>
+<style>
+:root{--ink:#293b30;--muted:#748274;--sage:#719783;--sage2:#e9eee7;--gold:#b38b48;--paper:#f6f7f2;--white:#fff;--line:#e5e9e1;--red:#a34f48}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:22px 18px 16px;background:#eef1e9}h1{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:3px 0}.eyebrow,.muted,.small{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:1.2px;font-weight:700}.muted,.small{font-size:13px}.wrap{max-width:720px;margin:auto;padding:14px 14px 34px}.summary,.panel,.goal,.jar{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}.summary{margin-top:14px}.total{font:30px Georgia,serif;margin:5px 0 10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:12px}.stat strong{display:block;font:22px Georgia,serif;margin-top:4px}.bar{height:9px;background:#e7ebe4;border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--sage);border-radius:99px}.tabs{display:flex;gap:7px;overflow:auto;padding:14px 0}.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);border-radius:99px;padding:10px 13px}.tabs button.active,button.primary{background:var(--sage);color:white;border-color:var(--sage)}button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);padding:11px 13px;background:white;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}.primary{width:100%;font-weight:650}.ghost{background:transparent}.danger{color:var(--red)}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;background:#fff;color:var(--ink)}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}.goal{cursor:pointer}.goal h3{font-size:16px;margin:0}.amount{font:22px Georgia,serif;margin:10px 0}.jar-visual{height:155px;width:125px;border:2px solid var(--sage);border-radius:22px 22px 30px 30px;overflow:hidden;display:flex;align-items:end;margin:10px auto;background:#fbfcfa}.jar-liquid{width:100%;background:#8eae97;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;transition:height .3s}.hidden{display:none!important}.entry{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.positive{color:#52745b;font-weight:700}.badge{display:inline-block;background:#e9eee7;color:#52745b;padding:5px 9px;border-radius:99px;font-size:11px}.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.milestone{background:var(--sage2);padding:10px 3px;border-radius:10px;text-align:center;font-size:12px}.dreamgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dreamtile{background:#eef1e9;border-radius:14px;padding:15px;min-height:100px}.notice{background:#f4f0e6;border:1px solid #e9dfc9;border-radius:12px;padding:12px;margin:10px 0}.foot{text-align:center;color:var(--muted);font:italic 17px Georgia,serif;padding:22px 8px}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">YOUR PERSONAL SAVINGS SPACE</div><h1>The Savings Edit.</h1><div class="muted">A little at a time. A lot over time.</div></header>
+<main class="wrap">
+<section class="summary">
+ <div class="eyebrow">YOUR TOTAL SAVINGS</div><div class="total" id="total">£0.00</div>
+ <div class="row small"><span id="targetLabel">Combined target £0</span><strong id="overallPct">0%</strong></div><div class="bar"><div class="fill" id="overallBar" style="width:0%"></div></div>
+ <div class="stats"><div class="stat"><span class="small">This week</span><strong id="weekTotal">£0.00</strong></div><div class="stat"><span class="small">This month</span><strong id="monthTotal">£0.00</strong></div></div>
+</section>
+<nav class="tabs" aria-label="Main navigation">
+<button class="active" data-tab="home">Home</button><button data-tab="jars">My jars</button><button data-tab="activity">Activity</button><button data-tab="dreams">Dream board</button><button data-tab="settings">Backup</button>
+</nav>
+<div id="notice" class="notice hidden" role="status"></div>
+<section id="home" class="view">
+ <div class="row"><h2>Your savings goals</h2><button id="homeAdd">+ Deposit</button></div>
+ <div id="goalList"></div>
+ <section class="panel"><h3>Milestone cabinet</h3><div id="badges" class="milestones"></div><p class="small">Milestones unlock as each goal reaches 25%, 50%, 75% and 100%.</p></section>
+ <section class="panel"><h3>Weekly ritual</h3><p class="small">Check in with yourself. No minimum deposit and no penalty for a quiet week.</p><button class="primary" id="checkin">Complete this week's check-in</button><p class="small" id="checkinText"></p></section>
+</section>
+<section id="jars" class="view hidden">
+ <h2>My savings jars</h2><div id="jarChooser"></div><div id="jarDetail"></div>
+ <section class="panel"><h3>Create a savings jar</h3><label for="newName">Goal name</label><input id="newName" placeholder="e.g. Christmas, car, wedding"><label for="newTarget">Target (£)</label><input id="newTarget" type="number" min="0.01" step="0.01" placeholder="1000"><button class="primary" id="createGoal" style="margin-top:12px">Create jar</button></section>
+</section>
+<section id="activity" class="view hidden">
+ <h2>Deposit journal</h2><section class="panel"><h3>Record a deposit</h3>
+ <label for="depositGoal">Savings jar</label><select id="depositGoal"></select>
+ <label for="depositAmount">Amount (£)</label><input id="depositAmount" type="number" min="0.01" step="0.01" placeholder="Any amount you saved">
+ <label for="depositDate">Date</label><input id="depositDate" type="date">
+ <label for="depositNote">Note (optional)</label><input id="depositNote" placeholder="Payday, spare change, bonus...">
+ <button class="primary" id="saveDeposit" style="margin-top:14px">Save deposit</button></section>
+ <section class="panel"><h3>Transaction history</h3><div id="history"></div></section>
+ <section class="panel"><h3>Monthly savings</h3><div id="monthlyChart"></div></section>
+</section>
+<section id="dreams" class="view hidden">
+ <h2>Your dream board</h2><div class="dreamgrid"><div class="dreamtile">✈️<h3>Experiences</h3><span class="small">Collect beautiful memories.</span></div><div class="dreamtile">🏡<h3>Future home</h3><span class="small">Build a place of your own.</span></div><div class="dreamtile">🌿<h3>Freedom</h3><span class="small">Create financial peace.</span></div><div class="dreamtile">☕<h3>Little luxuries</h3><span class="small">Make room for life's pleasures.</span></div></div>
+ <section class="panel" style="margin-top:12px"><h3>My motivation</h3><textarea id="dreamNote" rows="4" placeholder="What are you saving for?"></textarea><button id="saveDream" style="margin-top:10px">Save my note</button></section>
+ <section class="panel"><h3>Optional £100 challenge</h3><p class="small">A little personal challenge. Deposits count towards it from the day you start.</p><div class="amount" id="challengeAmount">£0 / £100</div><div class="bar"><div class="fill" id="challengeBar" style="width:0%"></div></div><button id="startChallenge" style="margin-top:12px">Start / reset challenge</button></section>
+</section>
+<section id="settings" class="view hidden">
+ <h2>Device backup</h2><section class="panel"><h3>Your data stays on this device</h3><p class="small">Export a backup regularly. If you delete the app, clear Safari website data, or lose your phone, local-only data may be lost. Keep your backup somewhere safe.</p><button class="primary" id="exportData">Export backup file</button><label for="importFile">Restore from a backup file</label><input id="importFile" type="file" accept="application/json"><p class="small" id="backupStatus"></p></section>
+ <section class="panel"><h3>Privacy</h3><p class="small">This starter app does not connect to a bank, send your savings to a server, or require an account. Anyone with access to your unlocked phone or browser data may be able to access it.</p><button class="danger" id="resetData">Delete all app data</button></section>
+</section>
+<div class="foot">Little by little, a lot becomes a lot.</div>
+</main>
+<script src="app.js"></script>
+</body></html>
